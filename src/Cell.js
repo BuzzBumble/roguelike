@@ -6,7 +6,6 @@ class Cell {
 		this.char = ch;
 		this.x = x;
 		this.y = y;
-		this.hasPlayer = false;
 	}
 
 	getScaledX() {

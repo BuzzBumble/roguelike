@@ -3,6 +3,8 @@ import constants from './constants.js';
 import Map from './Map.js';
 import Player from './Player.js';
 
+const MAP_PADDING = 20;
+
 class Roguelike extends Phaser.Scene {
 	constructor() {
 		super();
@@ -13,6 +15,8 @@ class Roguelike extends Phaser.Scene {
 
 	preload() {
 		this.load.font('SpaceMono', 'assets/fonts/SpaceMono-Regular.ttf');
+		this.load.image('grass_0', 'assets/sprites/grass_0.png');
+		this.load.image('grass_1', 'assets/sprites/grass_1.png');
 	}
 
 	create() {
@@ -22,7 +26,7 @@ class Roguelike extends Phaser.Scene {
 	}
 
 	update() {
-		this.handleKeys();
+		//this.handleKeys();
 		this.drawMap();
 	}
 
@@ -65,11 +69,13 @@ class Roguelike extends Phaser.Scene {
 
 	drawCell(cell) {
 		if (cell.content == null) {
-			cell.content = this.add.text(cell.getScaledX(), cell.getScaledY(), cell.char, constants.FONTSTYLE)
+			//cell.content = this.add.text(cell.getScaledX(), cell.getScaledY(), cell.char, constants.FONTSTYLE)
+			cell.content = this.add.image((cell.x * 33) + MAP_PADDING, (cell.y * 33) + MAP_PADDING, "grass_0");
+			cell.content.scale = 2;
 		} else if (cell.x == this.player.x && cell.y == this.player.y) {
-			cell.content.setText('@');
 		} else {
-			cell.content.setText(cell.char);
+			//
+			
 		}
 		
 	}

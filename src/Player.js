@@ -16,7 +16,7 @@ class Player {
 	}
 
 	getScaledX() {
-		return constants.FONTSIZE * 0.6 * this.x;
+		return constants.FONTSIZE * this.x;
 	}
 
 	getScaledY() {

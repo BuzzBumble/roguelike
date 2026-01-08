@@ -8,8 +8,10 @@ const DEFAULT_WIDTH = ratio / DEFAULT_HEIGHT;
 
 const config = {
 	type: Phaser.AUTO,
-	width: 800,
-	height: 600,
+	scale: {
+		mode: Phaser.Scale.FIT,
+		autoCenter: Phaser.Scale.CENTER_BOTH,
+	},
 	scene: Roguelike,
 	parent: 'game',
 	resolution: window.devicePixelRatio
