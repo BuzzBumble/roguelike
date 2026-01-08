@@ -1,4 +1,5 @@
 import constants from './constants.js';
+import Phaser from 'phaser';
 
 class Player {
 	constructor(x, y) {

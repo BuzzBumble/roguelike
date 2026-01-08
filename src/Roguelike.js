@@ -21,8 +21,6 @@ class Roguelike extends Phaser.Scene {
 		this.cursorkeys = this.input.keyboard.createCursorKeys();
 	}
 
-	// Move player movement logic to a new function
-	// in order to "remember" and replace the previous location
 	update() {
 		this.handleKeys();
 		this.drawMap();
